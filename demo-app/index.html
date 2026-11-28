@@ -11,7 +11,6 @@
   <script>
     const ENV_KEY = "8jfoMNnyeSMjAvwzRTRci6";
 
-    // Loads the environment's flags and returns an object with hasFeature(name)
     async function loadFlagsmith() {
       const res = await fetch("https://edge.api.flagsmith.com/api/v1/flags/", {
         headers: { "X-Environment-Key": ENV_KEY }
@@ -22,7 +21,7 @@
     }
 
     loadFlagsmith().then(flagsmith => {
-      // Feature flag evaluation: new_checkout
+      
       if (flagsmith.hasFeature("new_checkout")) {
         document.getElementById("checkout-btn").style.display = "inline-block";
       }
