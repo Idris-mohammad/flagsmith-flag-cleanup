@@ -1,5 +1,4 @@
-# approve-flags.ps1
-# Asks yes/no for each removal candidate. Saves only approved flags. Deletes nothing.
+
 
 $ErrorActionPreference = "Stop"
 
