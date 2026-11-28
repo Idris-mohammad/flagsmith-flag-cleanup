@@ -1,7 +1,4 @@
-# remove-flags.ps1
-# Archives approved flags. Dry run by default. Add -Apply to make changes.
-# Re-checks every flag against live Flagsmith state before acting.
-# Archives instead of deleting, so every change can be undone.
+
 
 param(
     [switch]$Apply
@@ -9,7 +6,7 @@ param(
 
 $ErrorActionPreference = "Stop"
 
-# 1. Load the approved list from approve-flags.ps1
+
 if (-not (Test-Path "approved-flags.json")) {
     Write-Host "approved-flags.json not found. Run approve-flags.ps1 first."
     exit 1
@@ -22,15 +19,16 @@ if ([string]::IsNullOrWhiteSpace($raw) -or $raw.Trim() -eq "[]") {
 $approved = ConvertFrom-Json -InputObject $raw
 if ($approved -isnot [array]) { $approved = @($approved) }
 
-# 2. Which features are active (not archived)?
+
 $activeNames = @(flagsmith feature list | ForEach-Object { ($_.Trim() -split '\s+')[0] })
 
-# 3. Get live state for every flag
+
 $liveRaw = (flagsmith flag list --json) -join "`n"
 $live = ConvertFrom-Json -InputObject $liveRaw
 if ($live -isnot [array]) { $live = @($live) }
 
-# 4. Re-check each approved flag. Approval alone is not enough.
+
+
 $plan = @()
 foreach ($a in $approved) {
     $flag      = $live | Where-Object { $_.feature -eq $a.feature } | Select-Object -First 1
@@ -72,7 +70,7 @@ foreach ($a in $approved) {
     }
 }
 
-# 5. Show the evidence table
+
 Write-Host ""
 $plan | Format-Table -AutoSize
 
@@ -85,7 +83,7 @@ if (-not $Apply) {
     exit 0
 }
 
-# 6. Archive (reversible) and log each result
+
 foreach ($item in $toArchive) {
     flagsmith feature update $item.feature --archive --yes
     if ($LASTEXITCODE -eq 0) { $result = "ARCHIVED" } else { $result = "FAILED (exit $LASTEXITCODE)" }
