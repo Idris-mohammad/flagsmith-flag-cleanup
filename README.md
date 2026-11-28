@@ -36,15 +36,15 @@ Old flags leave dead branches in the code. Removing a flag that's still in use c
 
 
 
-- \*\*Dry run by default.\*\* Nothing changes unless you pass `-Apply`.
+- Dry run by default. Nothing changes unless you pass `-Apply`.
 
-- \*\*Human approval.\*\* A flag is removed only after a person approves it.
+- Human approval. A flag is removed only after a person approves it.
 
-- \*\*Skips risky flags.\*\* Flags with overrides, code references, or a state that changed since approval are skipped.
+- Skips risky flags. Flags with overrides, code references, or a state that changed since approval are skipped.
 
-- \*\*Pull requests only.\*\* Code changes go through a PR. The tool never merges.
+- Pull requests only. Code changes go through a PR. The tool never merges.
 
-- \*\*Archive, don't delete.\*\* Every archive is logged to `removal-log.txt` and can be undone.
+- Archive, don't delete Every archive is logged to `removal-log.txt` and can be undone.
 
 
 
@@ -68,19 +68,19 @@ Old flags leave dead branches in the code. Removing a flag that's still in use c
 
 1. Install the Flagsmith CLI:
 
-&#x20;  ```powershell
+&#x20;  powershell
 
 &#x20;  irm https://raw.githubusercontent.com/Flagsmith/flagsmith-cli/main/install.ps1 | iex
 
-&#x20;  ```
+&#x20;  
 
 2. Open PowerShell in this folder and link it to your project:
 
-&#x20;  ```powershell
+&#x20;  powershell
 
 &#x20;  flagsmith init
 
-&#x20;  ```
+&#x20;  
 
 3. Turn on Code References in your GitHub repo:
 
